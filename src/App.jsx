@@ -10,9 +10,12 @@ function App() {
     })
       .then((response) => response.json())
       .then((data) => setTotalViews(data.totalViews))
-      .catch((error) => console.error('Error loading visitor count:', error))
+      .catch((error) =>
+        console.error('Error loading visitor count:', error)
+      )
   }, [])
 
+  // PROJECTS DATA
   const projects = [
     {
       title: 'AI Image Studio',
@@ -20,35 +23,61 @@ function App() {
         'AI-powered image processing and format conversion application.',
       tech: 'Python • Streamlit • Pillow',
     },
+
     {
       title: 'AI Intelligence Pipeline',
       description:
-
         'AI pipeline for collecting, processing and presenting structured intelligence.',
       tech: 'Python • AI/ML • APIs',
     },
+
     {
       title: 'Build Your Own Redis',
       description:
         'Redis-style database server built from scratch in Java.',
       tech: 'Java • Networking • Data Structures',
     },
+
+    {
+      title: 'Real-Time Fraud Detection System',
+      description:
+        'An end-to-end machine learning platform for fraud prediction, transaction analytics, fraud alerts and model monitoring.',
+      tech: 'Python • Random Forest • FastAPI • PostgreSQL • Streamlit',
+
+      github:
+        'https://github.com/AbhiThakur16/Fraud-Detection-System',
+
+      live:
+        'https://abhi-fraud-detection-2026.streamlit.app/',
+
+      api:
+        'https://fraud-detection-system-gg36.onrender.com/docs',
+    },
   ]
 
   return (
     <div className="app">
 
+      {/* NAVBAR */}
+
       <nav className="navbar">
-        <h2 className="logo">Abhi Thakur</h2>
+
+        <h2 className="logo">
+          Abhi Thakur
+        </h2>
 
         <div className="nav-links">
           <a href="#about">About</a>
           <a href="#skills">Skills</a>
           <a href="#projects">Projects</a>
         </div>
+
       </nav>
 
+
       <main>
+
+        {/* HERO SECTION */}
 
         <section className="hero">
 
@@ -85,6 +114,7 @@ function App() {
             Machine Learning, Java, React and AWS.
           </p>
 
+
           <div className="buttons">
 
             <a
@@ -105,12 +135,15 @@ function App() {
 
           </div>
 
+
           <div className="aws-badge">
             ☁ Deployed on AWS EC2 using Nginx
           </div>
 
         </section>
 
+
+        {/* ABOUT SECTION */}
 
         <section
           id="about"
@@ -134,6 +167,8 @@ function App() {
         </section>
 
 
+        {/* SKILLS SECTION */}
+
         <section
           id="skills"
           className="content-section"
@@ -152,7 +187,10 @@ function App() {
             and cloud deployment.
           </p>
 
+
           <div className="cards-grid">
+
+            {/* AI CARD */}
 
             <article className="card">
 
@@ -173,6 +211,8 @@ function App() {
             </article>
 
 
+            {/* DEVELOPMENT CARD */}
+
             <article className="card">
 
               <div className="card-icon">
@@ -191,6 +231,8 @@ function App() {
 
             </article>
 
+
+            {/* CLOUD CARD */}
 
             <article className="card">
 
@@ -215,6 +257,8 @@ function App() {
         </section>
 
 
+        {/* PROJECTS SECTION */}
+
         <section
           id="projects"
           className="content-section"
@@ -232,6 +276,7 @@ function App() {
             Some projects I have built while learning AI,
             backend development and cloud technologies.
           </p>
+
 
           <div className="cards-grid">
 
@@ -256,6 +301,56 @@ function App() {
                   {project.tech}
                 </p>
 
+
+                {/* PROJECT LINKS */}
+
+                {(project.github || project.live || project.api) && (
+
+                  <div className="project-links">
+
+                    {project.github && (
+
+                      <a
+                        href={project.github}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="secondary-btn"
+                      >
+                        GitHub
+                      </a>
+
+                    )}
+
+                    {project.live && (
+
+                      <a
+                        href={project.live}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="primary-btn"
+                      >
+                        Live Demo
+                      </a>
+
+                    )}
+
+                    {project.api && (
+
+                      <a
+                        href={project.api}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="secondary-btn"
+                      >
+                        API Docs
+                      </a>
+
+                    )}
+
+                  </div>
+
+                )}
+
               </article>
 
             ))}
@@ -264,6 +359,8 @@ function App() {
 
         </section>
 
+
+        {/* AWS DEPLOYMENT SECTION */}
 
         <section className="aws-section">
 
@@ -322,15 +419,29 @@ function App() {
 
         </section>
 
-        
-           <section className="visitors-section">
-  	      <h2>Visitors</h2>
-  	      <p>Total visitors: {totalViews}</p>
-    	      <p>Database Status: Connected ✅</p>
+
+        {/* VISITOR COUNTER */}
+
+        <section className="visitors-section">
+
+          <h2>
+            Visitors
+          </h2>
+
+          <p>
+            Total visitors: {totalViews}
+          </p>
+
+          <p>
+            Database Status: Connected ✅
+          </p>
+
         </section>
 
       </main>
 
+
+      {/* FOOTER */}
 
       <footer>
 
